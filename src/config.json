@@ -74,6 +74,7 @@
   "//": "Magic DRC flags many errors inside the SRAM macro (seen in the SG13G2 SRAM projects).",
   "//": "The Tiny Tapeout precheck runs the full KLayout DRC deck on the final GDS instead.",
   "RUN_MAGIC_DRC": 0,
+  "RUN_IRDROP_REPORT": 0,
 
   "//": "Magic extracts the SRAM from its LEF abstract, so the power stripes crossing the macro's",
   "//": "Metal4 obstruction show up as illegal overlaps (there is no metal there in the GDS).",
