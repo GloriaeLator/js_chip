@@ -56,6 +56,20 @@ module tt_um_gloriaelator_pe16 (
     end
   end
 
+  // Receives bytes from the host. Nothing uses them yet.
+  wire [7:0]  host_byte;
+  wire        host_byte_valid;
+
+  host_link host_link (
+      .clk       (clk),
+      .rst_n     (rst_n),
+      .sck_sync  (sck_sync),
+      .mosi_sync (mosi_sync),
+      .cs_n_sync (cs_n_sync),
+      .byte_data (host_byte),
+      .byte_valid(host_byte_valid)
+  );
+
   // Register the inputs, so that every SRAM input comes from a flip-flop:
   reg  [1:0]  cmd_q;
   reg  [7:0]  data_q;
@@ -102,6 +116,6 @@ module tt_um_gloriaelator_pe16 (
   assign uio_oe  = 0;
 
   // List all unused inputs to prevent warnings
-  wire _unused = &{ena, ui_in[4], sck_sync, mosi_sync, cs_n_sync, 1'b0};
+  wire _unused = &{ena, ui_in[4], host_byte, host_byte_valid, 1'b0};
 
 endmodule
